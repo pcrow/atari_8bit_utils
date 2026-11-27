@@ -84,6 +84,7 @@ const struct fs_ops unknown_ops = {
  */
 const struct disk_checksums disk_checksums[] = {
    {2,3,"eab06eb5d8ca1b612a6bb30cb6fa8171","Ultima IV Program Disk (Disk 1, Side A)"}, // Noted copies with differences in sector 1
+   {2,3,"de4cb71c73812a01478846f0a0d089ae","Ultima IV Program Disk with music (Disk 1, Side A)"}, // version 1: 14 Nov 2026
    {1,3,"beade5644d8b2c83698149e46b7c80c8","Ultima IV Towne Disk (Disk 1, Side B)"},
    {1,3,"05c8594da63bd65e1a21930d66ea36e5","Ultima IV Britannia Disk (Disk 2, Side A)"}, // Also player disk
    {1,3,"fe7ce56a369b0366eb9941f46aad2e43","Ultima IV Underworld Disk (Disk 2, Side B)"},
