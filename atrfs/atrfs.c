@@ -121,7 +121,7 @@ int valid_atr_file(struct atr_head *head)
  * Runs before fuse_main, so the cwd hasn't changed yet.
  * This allows relative paths for the ATR files
  */
-int atr_preinit(void)
+int atr_preinit(int read_only)
 {
    int r;
 
@@ -261,7 +261,7 @@ int atr_preinit(void)
       master_atrfs.fd=open(options.filename,O_RDONLY);
       if ( master_atrfs.fd >= 0 )
       {
-         fprintf(stderr,"NOTE: Image %s is read-only\n",options.filename);
+         if (!read_only) fprintf(stderr,"NOTE: Image %s is read-only\n",options.filename);
          master_atrfs.readonly = 1;
       }
    }
@@ -707,6 +707,7 @@ const struct fuse_opt option_spec[] = {
 int main(int argc,char *argv[])
 {
    int ret;
+   int read_only = 0;
 
    // Defaults
    options.secsize=128;
@@ -726,6 +727,12 @@ int main(int argc,char *argv[])
       sprintf(dummy,"--name=%s",argv[i]);
       argv[i] = dummy;
       break;
+   }
+
+   // Note '-oro' option for read-only to suppress read-only image warning
+   for ( int i=1;i<argc;++i )
+   {
+      if (strcmp(argv[i], "-oro") == 0) read_only = 1;
    }
 
    struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
@@ -777,7 +784,7 @@ int main(int argc,char *argv[])
       return 0;
    }
 
-   ret = atr_preinit();
+   ret = atr_preinit(read_only);
    if ( ret ) return ret;
 
    if ( options.create && args.argc == 1 )
